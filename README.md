@@ -99,10 +99,37 @@ flowchart LR
 
 ## Install
 
-Make `skill/openai-image-textures` available on the DCC-MCP skill path. The
-Python environment running the skill needs `dcc-mcp-core>=0.19`. For local
+The Python environment running the skill needs `dcc-mcp-core>=0.19`. For local
 development, `python -m pip install -e .` installs the project metadata and
 dependencies; it does not register the skill on the DCC-MCP skill path.
+
+From the root of this repository on the host running the skill, add the `skill`
+directory to `DCC_MCP_SKILL_PATHS` before starting the DCC-MCP process. Core
+discovers `openai-image-textures/SKILL.md` in this directory. The examples
+preserve any existing search paths.
+
+On Linux or macOS:
+
+```bash
+export DCC_MCP_SKILL_PATHS="${DCC_MCP_SKILL_PATHS:+${DCC_MCP_SKILL_PATHS}:}$(pwd -P)/skill"
+```
+
+In Windows PowerShell:
+
+```powershell
+$skillRoot = (Resolve-Path ./skill).Path
+if ($env:DCC_MCP_SKILL_PATHS) {
+    $env:DCC_MCP_SKILL_PATHS += ";$skillRoot"
+} else {
+    $env:DCC_MCP_SKILL_PATHS = $skillRoot
+}
+```
+
+In Windows Command Prompt:
+
+```cmd
+if defined DCC_MCP_SKILL_PATHS (set "DCC_MCP_SKILL_PATHS=%DCC_MCP_SKILL_PATHS%;%CD%\skill") else (set "DCC_MCP_SKILL_PATHS=%CD%\skill")
+```
 
 Set `OPENAI_API_KEY` in the environment of the process running the skill.
 For example, before starting that process:
