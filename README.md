@@ -99,15 +99,37 @@ flowchart LR
 
 ## Install
 
+Make `skill/openai-image-textures` available on the DCC-MCP skill path. The
+Python environment running the skill needs `dcc-mcp-core>=0.19`. For local
+development, `python -m pip install -e .` installs the project metadata and
+dependencies; it does not register the skill on the DCC-MCP skill path.
+
+Set `OPENAI_API_KEY` in the environment of the process running the skill.
+For example, before starting that process:
+
 ```bash
-pip install -e .
-set OPENAI_API_KEY=your-key
+export OPENAI_API_KEY="your-key"
+```
+
+In Windows PowerShell:
+
+```powershell
+$env:OPENAI_API_KEY = "your-key"
+```
+
+In Windows Command Prompt:
+
+```cmd
+set "OPENAI_API_KEY=your-key"
 ```
 
 Load `skill/openai-image-textures`, then call:
 
 - `openai-image-textures__generate_texture_source`
 - `openai-image-textures__edit_texture_source`
+
+Both tools write to the supplied `output_path` and can overwrite an existing
+file. Choose a separate output path when editing to preserve the input image.
 
 Generated images are creative source material. Derive normal, roughness,
 metalness, height, and other physically meaningful maps through DCC baking or
