@@ -106,7 +106,7 @@ flowchart LR
 
 ## Install
 
-The Python environment running the skill needs `dcc-mcp-core>=0.19`. For local
+The Python environment running the skill needs `dcc-mcp-core>=0.22.2`. For local
 development, `python -m pip install -e .` installs the project metadata and
 dependencies; it does not register the skill on the DCC-MCP skill path.
 
